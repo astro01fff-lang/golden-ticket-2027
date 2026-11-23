@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Золотой билет 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: black space ground, white & cool-grey rounded "sheets" slide over it; gold foil is the single accent. */
+:root {
+  --space: #000;
+  --ink: #0f1113;
+  --ink-2: #191c1f;
+  --line-dark: #1b1b1b;
+  --paper: #fff;
+  --paper-2: #fcfcfc;
+  --fill: #e7ecf0;
+  --muted: #6e6e6e;
+  --muted-2: #a8abb7;
+  --text-dark: #393939;
+  --gold-1: #8a6a1f;
+  --gold-2: #d9b45a;
+  --gold-3: #f7e7a1;
+  --gold-4: #b8862e;
+  --gold-ink: #5e4210;
+  --font-main: "Manrope", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --r-sheet: 32px;
+  --r-card: 16px;
+  --r-btn: 12px;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+html { scroll-behavior: smooth; }
+html.modal-open { overflow: hidden; }
+body {
+  background: var(--space);
+  color: var(--paper);
+  font-family: var(--font-main);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+@media (min-width: 900px) { .wrap { padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); } }
+
+/* ---------- type ---------- */
+h1, h2, h3 { margin: 0; font-weight: 500; text-wrap: balance; }
+.h-hero { font-size: clamp(48px, 8.4vw, 120px); line-height: .98; letter-spacing: -.035em; }
+.h-sec { font-size: clamp(36px, 5vw, 72px); line-height: 1.02; letter-spacing: -.03em; }
+.dim { color: var(--muted-2); }
+.dim-dark { color: var(--muted); }
+.lead { font-size: clamp(17px, 1.5vw, 20px); line-height: 1.4; color: #d8dade; max-width: 34ch; margin: 0; }
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: space-between; gap: 24px;
+  border: 0; cursor: pointer; text-decoration: none;
+  font: 600 17px/1 var(--font-main);
+  padding: 20px 24px 20px 28px; border-radius: var(--r-btn);
+  transition: background-color .25s, transform .2s, opacity .2s;
+}
+.btn svg { width: 16px; height: 16px; flex: none; transition: transform .25s; }
+.btn:hover svg { transform: translateX(3px); }
+.btn:active { transform: scale(.98); }
+.btn--light { background: var(--paper); color: var(--ink); }
+.btn--light:hover { background: var(--fill); }
+.btn--dark { background: var(--ink-2); color: var(--paper); }
+.btn--dark:hover { background: #2a2e33; }
+.btn:focus-visible, .nav a:focus-visible, .mini:focus-visible, .ticket:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 3px; }
+
+/* ---------- header ---------- */
+.top { position: absolute; inset: 0 0 auto; z-index: 5; padding-top: calc(env(safe-area-inset-top, 0px) + 16px); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.logo { font: 500 26px/1 var(--font-mono); letter-spacing: -.04em; color: var(--paper); text-decoration: none; display: flex; align-items: baseline; }
+.logo b { font-weight: 500; background: linear-gradient(135deg, var(--gold-3), var(--gold-2) 50%, var(--gold-4)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.nav { display: flex; gap: 2px; padding: 4px; background: rgba(15,17,19,.72); border: 1px solid var(--line-dark); border-radius: 12px; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.nav a { color: var(--muted-2); text-decoration: none; font-size: 16px; padding: 10px 12px; border-radius: 8px; transition: color .2s, background-color .2s; white-space: nowrap; }
+.nav a:hover { color: var(--paper); }
+.nav a.on { background: var(--paper); color: var(--ink); }
+.year-chip { font: 500 15px/1 var(--font-mono); color: var(--paper); display: flex; align-items: center; gap: 8px; }
+.year-chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--gold-2); box-shadow: 0 0 12px var(--gold-2); }
+@media (max-width: 860px) { .nav { display: none; } }
+
+/* ---------- hero ---------- */
+.hero { position: relative; overflow: hidden; min-height: 720px; display: flex; align-items: flex-end; }
+#sky { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero::after { content: ""; position: absolute; inset: auto 0 0; height: 40%; background: radial-gradient(120% 100% at 70% 120%, rgba(217,180,90,.28), transparent 60%); pointer-events: none; }
+.hero .wrap { position: relative; z-index: 2; width: 100%; padding-block: 140px 72px; display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: end; }
+.hero-copy { display: grid; gap: 28px; min-width: 0; }
+.hero-stage { position: relative; display: grid; place-items: center; padding-block: 32px; min-width: 0; }
+.stack-t {
+  grid-area: 1 / 1; width: min(520px, 88%); aspect-ratio: 2 / 1; border-radius: var(--r-card);
+  background: var(--foil) center / cover, linear-gradient(120deg, var(--gold-1), var(--gold-2) 40%, var(--gold-3) 55%, var(--gold-4));
+  box-shadow: 0 40px 80px rgba(0,0,0,.6);
+  -webkit-mask: radial-gradient(circle 16px at 0 50%, #0000 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle 16px at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat;
+          mask: radial-gradient(circle 16px at 0 50%, #0000 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle 16px at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat;
+}
+.stack-t.s1 { transform: rotate(-10deg) translate(-26px, 30px); filter: brightness(.55); }
+.stack-t.s2 { transform: rotate(5deg) translate(24px, 12px); filter: brightness(.75); }
+.stack-t.s3 { transform: rotate(-2deg); animation: bob 6s ease-in-out infinite; }
+@keyframes bob { 50% { transform: rotate(-2deg) translateY(-10px); } }
+@media (max-width: 960px) { .hero { min-height: 0; } .hero .wrap { grid-template-columns: 1fr; padding-block: 112px 64px; } }
+
+/* ---------- full-size ticket (in the modal) ---------- */
+.ticket {
+  --notch: 18px;
+  position: relative; width: 100%; aspect-ratio: 2 / 1; border-radius: var(--r-card); overflow: hidden;
+  -webkit-mask: radial-gradient(circle var(--notch) at 0 50%, #0000 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle var(--notch) at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat;
+          mask: radial-gradient(circle var(--notch) at 0 50%, #0000 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle var(--notch) at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat;
+  background: var(--paper-2); color: var(--ink); isolation: isolate;
+  user-select: none; -webkit-user-select: none;
+}
+.ticket.is-open { user-select: text; -webkit-user-select: text; }
+.face { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr auto; }
+.face-main { padding: 18px 20px 16px 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; min-width: 0; }
+.face-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.tag { font: 500 13px/1 var(--font-main); background: var(--fill); color: var(--text-dark); padding: 7px 10px; border-radius: 8px; }
+.rar { font: 500 11px/1 var(--font-mono); text-transform: uppercase; letter-spacing: .1em; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+.rar::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--muted-2); }
+.rar[data-r="1"]::before { background: #8fa3c0; }
+.rar[data-r="2"]::before { background: var(--gold-2); box-shadow: 0 0 8px var(--gold-2); }
+.pred { margin: 0; font-size: clamp(17px, 2.6vw, 24px); line-height: 1.22; letter-spacing: -.01em; font-weight: 600; text-wrap: pretty; }
+.stub { width: 58px; border-left: 2px dashed #d6dbe1; display: grid; place-items: center; font: 400 11px/1 var(--font-mono); letter-spacing: .14em; color: var(--muted); text-transform: uppercase; }
+.stub span { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
+.is-gold { background: var(--ink); color: var(--gold-3); }
+.is-gold .tag { background: #2a2416; color: var(--gold-3); }
+.is-gold .stub { border-color: #3a3220; color: var(--gold-2); }
+.is-gold .rar { color: var(--gold-2); }
+.foil { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; touch-action: none; transition: opacity .7s ease;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23e9cf7c' stroke='%238a6a1f' stroke-width='2'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='12' text-anchor='middle' fill='%238a6a1f'%3E27%3C/text%3E%3C/svg%3E") 16 16, crosshair; }
+.shine { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; transition: opacity .4s; }
+.shine::before { content: ""; position: absolute; top: -50%; bottom: -50%; width: 30%; left: -40%; background: linear-gradient(90deg, transparent, rgba(255,250,225,.55), transparent); transform: rotate(18deg); animation: sweep 4.2s ease-in-out infinite; }
+@keyframes sweep { 0%, 55% { left: -40%; } 100% { left: 130%; } }
+.ticket.is-open .foil { opacity: 0; pointer-events: none; }
+.ticket.is-open .shine, .ticket.is-touched .shine { opacity: 0; }
+.ticket.is-open { animation: pop .5s cubic-bezier(.2,1,.68,1); }
+@keyframes pop { 40% { transform: scale(1.025); } }
+.flake { position: fixed; width: 6px; height: 10px; border-radius: 1px; z-index: 200; pointer-events: none; background: linear-gradient(var(--gold-3), var(--gold-4)); animation: flake .9s ease-out forwards; }
+@keyframes flake { to { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)); opacity: 0; } }
+
+/* ---------- sheets ---------- */
+.sheet { border-radius: var(--r-sheet); position: relative; z-index: 3; }
+.sheet--white { background: var(--paper); color: var(--ink); }
+.sheet .wrap { padding-block: 40px 32px; }
+.sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: 32px; }
+.status { font: 500 15px/1.3 var(--font-mono); color: var(--muted); padding: 14px 16px; background: var(--fill); border-radius: 10px; font-variant-numeric: tabular-nums; max-width: 100%; }
+.status b { color: var(--ink); font-weight: 500; }
+
+/* ---------- mini tickets grid ---------- */
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; grid-auto-flow: dense; }
+@media (max-width: 1100px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } }
+.mini {
+  --notch: 10px;
+  position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0; cursor: pointer;
+  border-radius: 12px; overflow: hidden; isolation: isolate; color: var(--gold-ink); font: inherit; text-align: left;
+  background: var(--foil) center / cover, linear-gradient(120deg, var(--gold-1), var(--gold-2) 40%, var(--gold-3) 55%, var(--gold-4));
+  -webkit-mask: radial-gradient(circle var(--notch) at 0 50%, #0000 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle var(--notch) at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat;
+          mask: radial-gradient(circle var(--notch) at 0 50%, #0000 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle var(--notch) at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat;
+  transition: transform .25s cubic-bezier(.2,1,.68,1), filter .3s, opacity .3s;
+}
+.mini:hover:not(:disabled) { transform: translateY(-4px); }
+.mini::after { content: ""; position: absolute; top: -50%; bottom: -50%; width: 30%; left: -40%; background: linear-gradient(90deg, transparent, rgba(255,250,225,.6), transparent); transform: rotate(18deg); pointer-events: none; }
+.mini:hover:not(:disabled)::after { animation: sweep 1.4s ease-in-out; }
+.mini-no { position: absolute; left: 50%; bottom: 10%; transform: translateX(-50%); font: 500 11px/1 var(--font-mono); letter-spacing: .08em; white-space: nowrap; color: var(--gold-ink); text-shadow: 0 1px 0 rgba(255,248,220,.6); }
+.mini-label { position: absolute; left: 50%; top: 12%; transform: translateX(-50%); font: 600 11px/1 var(--font-main); white-space: nowrap; background: var(--ink); color: var(--gold-3); padding: 6px 8px; border-radius: 6px; }
+.mini:disabled { cursor: default; filter: grayscale(.85) brightness(.9); opacity: .38; }
+.mini.is-mine { outline: 3px solid var(--ink); outline-offset: -3px; }
+.mini.is-mine.is-open { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; height: 100%; background: var(--paper-2); outline: 0; color: var(--ink); box-shadow: inset 0 0 0 1px #dfe3e8; }
+.mini.is-mine.is-open.is-gold { background: var(--ink); color: var(--gold-3); }
+.mini.is-mine.is-open .face-main { padding: 16px 16px 14px 22px; }
+.mini.is-mine.is-open .pred { font-size: clamp(15px, 1.6vw, 20px); }
+@media (max-width: 760px) { .mini.is-mine.is-open .stub { width: 40px; } .mini.is-mine.is-open .face-main { padding: 12px 10px 12px 16px; } }
+
+/* ---------- steps ---------- */
+.dark-band .wrap { padding-block: 120px; display: grid; gap: 48px; }
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.step { background: var(--paper); color: var(--ink); border-radius: 12px; padding: 20px 20px 22px; display: grid; gap: 28px; align-content: space-between; min-height: 168px; }
+.step .n { font: 500 13px/1 var(--font-mono); color: var(--muted); }
+.step h3 { font-size: 20px; line-height: 1.25; letter-spacing: -.01em; }
+.step p { margin: 6px 0 0; color: var(--muted); font-size: 15px; }
+@media (max-width: 760px) { .steps { grid-template-columns: 1fr; } .step { min-height: 0; } .dark-band .wrap { padding-block: 80px; } }
+
+/* ---------- finale ---------- */
+.finale { position: relative; overflow: hidden; }
+.finale .wrap { padding-block: 120px 80px; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; position: relative; z-index: 2; }
+.finale-copy { display: grid; gap: 28px; }
+.big27 { font: 700 clamp(160px, 24vw, 360px)/.8 var(--font-main); letter-spacing: -.06em; text-align: center;
+  background: linear-gradient(170deg, #fff6d0 0%, var(--gold-2) 30%, var(--gold-1) 55%, var(--gold-3) 70%, var(--gold-4) 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 30px 60px rgba(217,180,90,.25)); user-select: none; }
+.horizon { position: absolute; left: 50%; bottom: -78%; width: 160%; aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%;
+  background: radial-gradient(circle at 50% 0%, #1a1712, #050505 40%); box-shadow: 0 -2px 0 rgba(247,231,161,.5), 0 -30px 120px rgba(217,180,90,.35); }
+@media (max-width: 860px) { .finale .wrap { grid-template-columns: 1fr; padding-block: 80px 64px; } }
+footer .wrap { padding-block: 40px 32px; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; position: relative; z-index: 2; }
+footer small { color: var(--muted); font-size: 13px; display: block; line-height: 1.8; }
+
+/* ---------- modal ---------- */
+.modal { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; overflow-y: auto;
+  background: rgba(0,0,0,.82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  padding: calc(env(safe-area-inset-top, 0px) + 24px) max(16px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 24px) max(16px, env(safe-area-inset-left, 0px)); }
+.panel { width: min(680px, 100%); display: grid; gap: 20px; animation: rise .45s cubic-bezier(.2,1,.68,1); }
+@keyframes rise { from { transform: translateY(24px); opacity: 0; } }
+.panel-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+.panel h2 { font-size: clamp(28px, 4vw, 44px); letter-spacing: -.03em; line-height: 1.05; }
+.panel .no { font: 500 14px/1 var(--font-mono); color: var(--gold-2); }
+.panel p.note { margin: 0; color: var(--muted-2); font-size: 15px; max-width: 52ch; }
+.panel-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .shine::before, .ticket.is-open, .flake, .stack-t.s3, .panel, .mini:hover::after { animation: none !important; }
+  .flake { display: none; }
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top">27<b>.ticket</b></a>
+    <nav class="nav" aria-label="Разделы">
+      <a class="on" href="#top">Главная</a>
+      <a href="#tickets">Билеты</a>
+      <a href="#how">Как это работает</a>
+    </nav>
+    <span class="year-chip"><i></i>31.12.2026</span>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="hero-copy">
+      <h1 class="h-hero">Золотой билет<br><span class="dim">на 2027</span></h1>
+      <p class="lead">Под слоем золота спрятано предсказание на новый год. Выбери один билет и сотри его.</p>
+      <div><a class="btn btn--light" href="#tickets">Выбрать билет <svg viewBox="0 0 16 16" fill="none"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="2"/></svg></a></div>
+    </div>
+    <div class="hero-stage" aria-hidden="true">
+      <div class="stack-t s1"></div>
+      <div class="stack-t s2"></div>
+      <div class="stack-t s3"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sheet sheet--white" id="tickets">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h-sec">52 билета, <span class="dim-dark">твой только один</span></h2>
+      <span class="status" id="status" aria-live="polite"></span>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="dark-band" id="how">
+  <div class="wrap">
+    <h2 class="h-sec">Три движения <span class="dim">до 2027</span></h2>
+    <div class="steps">
+      <div class="step"><span class="n">01</span><div><h3>Выбери билет</h3><p>Любой из 52. Пока не начал стирать, можно передумать.</p></div></div>
+      <div class="step"><span class="n">02</span><div><h3>Сотри золото</h3><p>Как только начнёшь стирать, остальные билеты закроются.</p></div></div>
+      <div class="step"><span class="n">03</span><div><h3>Узнай свой 2027</h3><p>Обычный, редкий или золотой. Золотых в колоде всего пять.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="finale">
+  <div class="horizon" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="finale-copy">
+      <h2 class="h-sec">С наступающим<br><span class="dim">2027</span></h2>
+      <p class="lead">Пусть всё, что выпало в билете, сбудется.</p>
+      <div><a class="btn btn--light" href="#tickets">К билетам <svg viewBox="0 0 16 16" fill="none"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="2"/></svg></a></div>
+    </div>
+    <div class="big27" aria-hidden="true">27</div>
+  </div>
+  <footer>
+    <div class="wrap">
+      <div>
+        <a class="logo" href="#top">27<b>.ticket</b></a>
+        <small style="margin-top:16px">Предсказания носят развлекательный характер</small>
+      </div>
+      <small style="font-family:var(--font-mono)">№ 2027 · тираж 52</small>
+    </div>
+  </footer>
+</section>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" hidden>
+  <div class="panel">
+    <div class="panel-head">
+      <h2 id="mTitle">Этот билет?</h2>
+      <span class="no" id="mNo"></span>
+    </div>
+    <div id="mSlot"></div>
+    <p class="note" id="mNote"></p>
+    <div class="panel-actions" id="mActions"></div>
+  </div>
+</div>
+
+<script>
+const DECK = [
+  ["Карьера","2027 станет годом твоего профессионального рывка. Повышение уже в пути.",1],
+  ["Карьера","Твои результаты заметят те, кто принимает решения. И заметят вовремя.",0],
+  ["Карьера","Проект, за который ты возьмёшься в этом году, станет твоей визитной карточкой.",1],
+  ["Карьера","Ты освоишь навык, который откроет тебе новые задачи и новые возможности.",0],
+  ["Карьера","Твоя идея дойдёт до запуска и принесёт команде заметный результат.",0],
+  ["Карьера","В 2027 тебе доверят больше, и ты справишься лучше, чем ожидаешь.",1],
+  ["Карьера","Год пройдёт под знаком сильных решений и громких побед.",0],
+  ["Карьера","Твой вклад станет примером для коллег.",0],
+  ["Карьера","Ты закроешь год с результатами, которыми захочется поделиться.",0],
+  ["Карьера","Самая амбициозная цель года окажется ближе, чем кажется.",1],
+  ["Карьера","В 2027 ты выйдешь на новый уровень, и все это увидят.",1],
+  ["Карьера","Ты удивишь себя тем, как много успеешь за этот год.",0],
+  ["Карьера","Каждый квартал будет приносить новый повод тобой гордиться.",0],
+  ["Карьера","Задача, которая сейчас кажется сложной, станет твоим главным достижением.",0],
+  ["Карьера","2027 запомнится как год, когда всё получилось.",1],
+  ["Путешествия","Поездок в 2027 станет больше, и каждая будет лучше предыдущей.",0],
+  ["Путешествия","Лучшая поездка года начнётся с фразы «а давай прямо в эти выходные».",1],
+  ["Путешествия","В 2027 ты побываешь там, куда давно собирался.",0],
+  ["Путешествия","Новые города и новые впечатления ждут тебя уже в этом году.",0],
+  ["Путешествия","Год принесёт поездки, после которых захочется вернуться с новыми идеями.",0],
+  ["Путешествия","Чемодан в этом году будет собираться чаще, чем обычно.",0],
+  ["Путешествия","Одна поездка в 2027 изменит твой взгляд на привычные вещи.",0],
+  ["Путешествия","В этом году тебя ждёт поездка, о которой будешь рассказывать ещё долго.",1],
+  ["Удача","Удача будет на твоей стороне в каждом важном проекте.",1],
+  ["Удача","Нужные люди и правильные возможности будут появляться в нужный момент.",0],
+  ["Удача","Сложные задачи будут решаться легче, чем ты планировал.",0],
+  ["Удача","В 2027 всё задуманное будет складываться удачно, и на работе, и в личных делах.",0],
+  ["Удача","Год подарит тебе шанс, который ты точно не упустишь.",1],
+  ["Удача","Хорошие новости будут приходить чаще, чем ты привык.",0],
+  ["Удача","Каждый твой смелый шаг в 2027 окажется верным.",0],
+  ["Удача","В 2027 тебе будет везти даже в мелочах.",0],
+  ["Удача","Правильное решение придёт в правильный момент.",1],
+  ["Удача","Всё, что ты начнёшь в этом году, будет идти легче, чем ожидаешь.",0],
+  ["Удача","Год принесёт приятные совпадения и удачные встречи.",0],
+  ["Удача","Двери, которые раньше были закрыты, в 2027 откроются сами.",0],
+  ["Команда","Рядом с тобой будут люди, с которыми хочется делать большие вещи.",0],
+  ["Команда","Твоя команда в 2027 сделает то, что раньше казалось невозможным.",1],
+  ["Команда","Год пройдёт с теми, кто поддержит любую смелую идею.",0],
+  ["Команда","Твоя энергия станет заряжать всю команду.",0],
+  ["Команда","Вместе с коллегами ты отметишь не одну большую победу.",0],
+  ["Развитие","2027 станет годом новых знаний, которые быстро пригодятся в деле.",0],
+  ["Развитие","Ты откроешь в себе талант, о котором пока не догадываешься.",1],
+  ["Развитие","Каждый месяц будет делать тебя сильнее как профессионала.",0],
+  ["Развитие","Ты найдёшь своё направление роста и уверенно пойдёшь по нему.",0],
+  ["Вдохновение","Идеи будут приходить в самые неожиданные моменты, и все они будут хорошими.",0],
+  ["Вдохновение","В 2027 у тебя появится дело, которое по-настоящему зажжёт.",1],
+  ["Вдохновение","Год будет полон энергии и хорошего настроения.",0],
+  ["Золото","Весь 2027 играет за тебя. Загадывай смело.",2],
+  ["Золото","Желание, которое ты загадаешь прямо сейчас, сбудется до декабря.",2],
+  ["Золото","2027 станет твоим лучшим годом. Это уже решено.",2],
+  ["Золото","Всё, что ты задумаешь в этом году, сбудется.",2],
+  ["Золото","Ты вытянул самый счастливый билет. Год будет таким же.",2]
+].map(([c,t,r]) => ({ c, t, r }));
+const TOTAL = DECK.length;
+const RAR = ["Обычный","Редкий","Золотой"];
+const RAR_NOTE = ["", "Тебе выпал редкий билет.", "Тебе выпал золотой билет. Таких в колоде всего пять."];
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const num = n => "№ 2027-" + String(n).padStart(4, "0");
+
+/* ---------- one ticket per person: saved in this browser ---------- */
+const KEY = "golden-ticket-2027";
+let state = null; // { no, idx, open }
+try { if (location.hash === "#reset") { localStorage.removeItem(KEY); history.replaceState(null, "", location.pathname); } } catch (e) {}
+try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && s.no >= 1 && s.no <= TOTAL && DECK[s.idx]) state = s; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+
+/* ---------- gold foil ---------- */
+function rng(seed){ let s = seed >>> 0; return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296; }
+function paintFoil(x, w, h, dpr, seed, label){
+  const R = rng(seed);
+  x.globalCompositeOperation = "source-over";
+  const g = x.createLinearGradient(0, 0, w, h);
+  g.addColorStop(0, "#7d5e19"); g.addColorStop(.22, "#d9b45a"); g.addColorStop(.42, "#f7e7a1");
+  g.addColorStop(.58, "#c39236"); g.addColorStop(.78, "#fff0bd"); g.addColorStop(1, "#9c7225");
+  x.fillStyle = g; x.fillRect(0, 0, w, h);
+  x.lineWidth = dpr;
+  for (let k = 0; k < 26; k++) {
+    x.strokeStyle = `rgba(110,78,18,${.10 + R() * .12})`;
+    x.beginPath();
+    const amp = h * (.05 + R() * .06), fr = 2 + R() * 3, ph = R() * 6.28, y0 = (k / 25) * h;
+    for (let px = 0; px <= w; px += 4 * dpr) { const py = y0 + Math.sin(px / w * Math.PI * fr + ph) * amp; px === 0 ? x.moveTo(px, py) : x.lineTo(px, py); }
+    x.stroke();
+  }
+  for (let i = 0; i < (w * h) / 90; i++) { x.fillStyle = R() > .5 ? "rgba(255,248,220,.35)" : "rgba(90,60,10,.22)"; x.fillRect(R() * w, R() * h, dpr, dpr); }
+  const m = Math.round(h * .045);
+  x.strokeStyle = "rgba(92,64,14,.55)"; x.lineWidth = 1.5 * dpr; x.strokeRect(m, m, w - m * 2, h - m * 2);
+  x.strokeStyle = "rgba(255,246,210,.6)"; x.lineWidth = dpr; x.strokeRect(m + 4 * dpr, m + 4 * dpr, w - (m + 4 * dpr) * 2, h - (m + 4 * dpr) * 2);
+  x.textAlign = "center"; x.textBaseline = "middle";
+  const small = "З О Л О Т О Й   Б И Л Е Т   ·   2 0 2 7";
+  x.font = `500 ${Math.round(h * .045)}px "IBM Plex Mono", monospace`;
+  x.fillStyle = "rgba(255,248,220,.7)"; x.fillText(small, w / 2 + dpr, h * .28 + dpr);
+  x.fillStyle = "rgba(92,64,14,.75)"; x.fillText(small, w / 2, h * .28);
+  x.font = `700 ${Math.round(h * .17)}px Manrope, sans-serif`;
+  x.fillStyle = "rgba(255,250,228,.75)"; x.fillText("СОТРИ", w / 2 + 1.5 * dpr, h * .52 + 1.5 * dpr);
+  x.fillStyle = "rgba(96,66,12,.85)"; x.fillText("СОТРИ", w / 2, h * .52);
+  if (label) { x.font = `400 ${Math.round(h * .045)}px "IBM Plex Mono", monospace`; x.fillStyle = "rgba(92,64,14,.75)"; x.fillText(label, w / 2, h * .76); }
+}
+function foilImage(){
+  const c = document.createElement("canvas"); c.width = 720; c.height = 405;
+  paintFoil(c.getContext("2d"), 720, 405, 1.4, 27, "");
+  return c.toDataURL("image/jpeg", .86);
+}
+
+function spark(el, cx, cy){
+  if (reduce) return;
+  const box = el.getBoundingClientRect();
+  for (let i = 0; i < 22; i++) {
+    const f = document.createElement("i"); f.className = "flake";
+    const a = Math.random() * Math.PI * 2, d = 60 + Math.random() * 110;
+    f.style.left = box.left + cx + "px"; f.style.top = box.top + cy + "px";
+    f.style.setProperty("--dx", Math.cos(a) * d + "px"); f.style.setProperty("--dy", Math.sin(a) * d + "px");
+    f.style.setProperty("--rot", (Math.random() * 720 - 360) + "deg");
+    document.body.appendChild(f); setTimeout(() => f.remove(), 1000);
+  }
+}
+
+function faceHTML(p, n){
+  return `<div class="face"><div class="face-main"><div class="face-top"><span class="tag">${p.c}</span><span class="rar" data-r="${p.r}">${RAR[p.r]}</span></div><p class="pred">${p.t}</p></div><div class="stub"><span>2027 · ${num(n).slice(2)}</span></div></div>`;
+}
+
+/* ---------- scratchable ticket inside the modal ---------- */
+function makeScratch(slot, n, p, { onFirst, onReveal }){
+  const t = document.createElement("div");
+  t.className = "ticket" + (p.r === 2 ? "" : "");
+  t.tabIndex = 0; t.setAttribute("role", "button"); t.setAttribute("aria-label", "Закрытый билет. Нажмите Enter, чтобы открыть");
+  t.innerHTML = faceHTML(p, n) + `<canvas class="foil" aria-hidden="true"></canvas><div class="shine"></div>`;
+  slot.appendChild(t);
+  const cv = t.querySelector(".foil");
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  const r = cv.getBoundingClientRect();
+  const w = Math.max(1, Math.round(r.width * dpr)), h = Math.max(1, Math.round(r.height * dpr));
+  cv.width = w; cv.height = h;
+  const x = cv.getContext("2d", { willReadFrequently: true });
+  paintFoil(x, w, h, dpr, n * 7919, num(n));
+  let open = false, touched = false, down = false, last = null, moves = 0;
+  const reveal = (cx, cy) => {
+    if (open) return; open = true;
+    if (!touched) { touched = true; onFirst(); }
+    t.classList.add("is-open"); if (p.r === 2) t.classList.add("is-gold");
+    t.setAttribute("aria-label", "Предсказание: " + p.t);
+    const b = t.getBoundingClientRect(); spark(t, cx ?? b.width / 2, cy ?? b.height / 2);
+    onReveal();
+  };
+  const pt = e => { const b = cv.getBoundingClientRect(); return [(e.clientX - b.left) * dpr, (e.clientY - b.top) * dpr, e.clientX - b.left, e.clientY - b.top]; };
+  const scratch = (a, b) => {
+    x.globalCompositeOperation = "destination-out"; x.lineCap = x.lineJoin = "round";
+    x.lineWidth = Math.max(36, r.width * .085) * dpr;
+    x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke();
+    if (!touched) { touched = true; t.classList.add("is-touched"); onFirst(); }
+  };
+  const cleared = () => { const d = x.getImageData(0, 0, w, h).data; let n2 = 0, c = 0; for (let i = 3; i < d.length; i += 92) { n2++; if (d[i] < 100) c++; } return c / n2; };
+  cv.addEventListener("pointerdown", e => { if (open) return; e.preventDefault(); down = true; cv.setPointerCapture(e.pointerId); last = pt(e); scratch(last, [last[0] + .1, last[1]]); });
+  cv.addEventListener("pointermove", e => { if (!down || open) return; const q = pt(e); scratch(last, q); last = q; if (++moves % 6 === 0 && cleared() > .55) { down = false; reveal(q[2], q[3]); } });
+  const up = () => { if (down && !open && cleared() > .55) reveal(); down = false; };
+  cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
+  t.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && !open) { e.preventDefault(); reveal(); } });
+  return t;
+}
+
+/* ---------- grid ---------- */
+const grid = document.getElementById("grid"), statusEl = document.getElementById("status");
+const minis = [];
+function renderGrid(){
+  for (let n = 1; n <= TOTAL; n++) {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "mini"; b.dataset.no = n;
+    b.addEventListener("click", () => openModal(n));
+    grid.appendChild(b); minis.push(b);
+  }
+  applyState();
+}
+function applyState(){
+  minis.forEach((b, i) => {
+    const n = i + 1, mine = state && state.no === n;
+    b.className = "mini"; b.disabled = !!state && !mine;
+    if (mine && state.open) {
+      const p = DECK[state.idx];
+      b.classList.add("is-mine", "is-open"); if (p.r === 2) b.classList.add("is-gold");
+      b.innerHTML = faceHTML(p, n);
+      b.setAttribute("aria-label", "Твой билет " + num(n) + ": " + p.t);
+    } else if (mine) {
+      b.classList.add("is-mine");
+      b.innerHTML = `<span class="mini-label">Твой билет · дотри</span><span class="mini-no">${num(n)}</span>`;
+      b.setAttribute("aria-label", "Твой билет " + num(n) + ", стёрт не до конца");
+    } else {
+      b.innerHTML = `<span class="mini-no">${num(n)}</span>`;
+      b.setAttribute("aria-label", "Билет " + num(n) + (state ? ", закрыт" : ""));
+    }
+  });
+  if (!state) statusEl.innerHTML = `Выбери любой билет · <b>1</b> попытка`;
+  else if (!state.open) statusEl.innerHTML = `Твой билет <b>${num(state.no)}</b> · сотри до конца`;
+  else statusEl.innerHTML = `Твой билет <b>${num(state.no)}</b> открыт`;
+}
+
+/* ---------- modal ---------- */
+const modal = document.getElementById("modal"), mSlot = document.getElementById("mSlot"),
+      mTitle = document.getElementById("mTitle"), mNo = document.getElementById("mNo"),
+      mNote = document.getElementById("mNote"), mActions = document.getElementById("mActions");
+let lastFocus = null;
+function actions(list){
+  mActions.innerHTML = "";
+  list.forEach(([label, cls, fn, arrow]) => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "btn " + cls;
+    b.innerHTML = label + (arrow ? ` <svg viewBox="0 0 16 16" fill="none"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="2"/></svg>` : "");
+    b.onclick = fn; mActions.appendChild(b);
+  });
+}
+function showRevealed(p){
+  mTitle.textContent = "Твой 2027";
+  mNote.textContent = RAR_NOTE[p.r] || "Сохрани скриншот, чтобы не потерять.";
+  actions([["Готово", "btn--light", closeModal, true]]);
+}
+function openModal(n){
+  if (state && state.no !== n) return;
+  lastFocus = document.activeElement;
+  mSlot.innerHTML = ""; mNo.textContent = num(n);
+  modal.hidden = false; document.documentElement.classList.add("modal-open");
+  const idx = state ? state.idx : Math.floor(Math.random() * TOTAL);
+  const p = DECK[idx];
+  if (state && state.open) {
+    const t = document.createElement("div"); t.className = "ticket is-open" + (p.r === 2 ? " is-gold" : "");
+    t.innerHTML = faceHTML(p, n); mSlot.appendChild(t); showRevealed(p);
+  } else {
+    mTitle.textContent = state ? "Дотри свой билет" : "Этот билет?";
+    mNote.textContent = state ? "Билет уже твой. Сотри золото до конца." : "Стереть можно только один билет. Как только начнёшь стирать, остальные закроются.";
+    actions(state ? [["Позже", "btn--dark", closeModal]] : [["Выбрать другой", "btn--dark", closeModal]]);
+    makeScratch(mSlot, n, p, {
+      onFirst: () => {
+        if (!state) { state = { no: n, idx, open: false }; save(); applyState(); }
+        mTitle.textContent = "Стирай до конца";
+        mNote.textContent = "Билет твой. Когда сотрёшь больше половины, золото исчезнет само.";
+        actions([["Позже", "btn--dark", closeModal]]);
+      },
+      onReveal: () => { state.open = true; save(); applyState(); showRevealed(p); }
+    });
+  }
+  setTimeout(() => (mSlot.querySelector(".ticket") || mActions.querySelector("button"))?.focus({ preventScroll: true }), 50);
+}
+function closeModal(){
+  modal.hidden = true; document.documentElement.classList.remove("modal-open"); mSlot.innerHTML = "";
+  const target = state ? minis[state.no - 1] : lastFocus;
+  if (target && target.focus) target.focus({ preventScroll: true });
+  if (state) minis[state.no - 1].scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
+}
+modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+addEventListener("keydown", e => { if (e.key === "Escape" && !modal.hidden) closeModal(); });
+
+/* ---------- sky ---------- */
+const sky = document.getElementById("sky"), sx = sky.getContext("2d");
+let stars = [], wires = [], skyW = 0, skyH = 0;
+function sizeSky(){
+  const dpr = Math.min(devicePixelRatio || 1, 2), r = sky.getBoundingClientRect();
+  skyW = r.width; skyH = r.height;
+  sky.width = r.width * dpr; sky.height = r.height * dpr; sx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const R = rng(27);
+  stars = Array.from({ length: Math.round(r.width * r.height / 2600) }, () => ({ x: R() * r.width, y: R() * r.height, s: R() * 1.3 + .2, p: R() * 6.28 }));
+  const pts = Array.from({ length: 9 }, () => [r.width * (.35 + R() * .65), r.height * R()]);
+  wires = pts.map((p, i) => [p, pts[(i + 3) % pts.length]]);
+}
+function paintSky(t){
+  const w = skyW, h = skyH;
+  sx.clearRect(0, 0, w, h);
+  const bg = sx.createRadialGradient(w * .72, h * .55, 0, w * .72, h * .55, w * .6);
+  bg.addColorStop(0, "#1a160c"); bg.addColorStop(1, "#000"); sx.fillStyle = bg; sx.fillRect(0, 0, w, h);
+  for (const s of stars) { sx.globalAlpha = .35 + .45 * (reduce ? 1 : (Math.sin(t / 900 + s.p) * .5 + .5)); sx.fillStyle = "#fff"; sx.fillRect(s.x, s.y, s.s, s.s); }
+  sx.globalAlpha = .16; sx.strokeStyle = "#fff"; sx.lineWidth = 1;
+  for (const [a, b] of wires) { sx.beginPath(); sx.moveTo(a[0], a[1]); sx.lineTo(b[0], b[1]); sx.stroke(); }
+  sx.globalAlpha = 1;
+  if (!reduce) requestAnimationFrame(paintSky);
+}
+sizeSky(); requestAnimationFrame(paintSky);
+addEventListener("resize", () => { sizeSky(); if (reduce) paintSky(0); });
+
+/* ---------- boot ---------- */
+renderGrid();
+(document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => {
+  document.documentElement.style.setProperty("--foil", `url(${foilImage()})`);
+});
+</script>
+
+</body>
+</html>
