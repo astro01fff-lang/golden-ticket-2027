@@ -123,14 +123,14 @@ h1, h2, h3 { margin: 0; font-weight: 500; text-wrap: balance; }
 }
 .ticket.is-open { user-select: text; -webkit-user-select: text; }
 .face { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr auto; }
-.face-main { padding: 18px 20px 16px 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; min-width: 0; }
-.face-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.face-main { position: relative; padding: 60px 28px; display: flex; flex-direction: column; justify-content: center; align-items: center; min-width: 0; }
+.face-top { position: absolute; top: 18px; left: 28px; right: 20px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .tag { font: 500 13px/1 var(--font-main); background: var(--fill); color: var(--text-dark); padding: 7px 10px; border-radius: 8px; }
 .rar { font: 500 11px/1 var(--font-mono); text-transform: uppercase; letter-spacing: .1em; color: var(--muted); display: flex; align-items: center; gap: 6px; }
 .rar::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--muted-2); }
 .rar[data-r="1"]::before { background: #8fa3c0; }
 .rar[data-r="2"]::before { background: var(--gold-2); box-shadow: 0 0 8px var(--gold-2); }
-.pred { margin: 0; font-size: clamp(17px, 2.6vw, 24px); line-height: 1.22; letter-spacing: -.01em; font-weight: 600; text-wrap: pretty; }
+.pred { margin: 0; text-align: center; max-width: 30ch; font-size: clamp(17px, 2.6vw, 24px); line-height: 1.22; letter-spacing: -.01em; font-weight: 600; text-wrap: balance; }
 .stub { width: 58px; border-left: 2px dashed #d6dbe1; display: grid; place-items: center; font: 400 11px/1 var(--font-mono); letter-spacing: .14em; color: var(--muted); text-transform: uppercase; }
 .stub span { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
 .is-gold { background: var(--ink); color: var(--gold-3); }
@@ -179,9 +179,10 @@ h1, h2, h3 { margin: 0; font-weight: 500; text-wrap: balance; }
 .mini.is-mine { outline: 3px solid var(--ink); outline-offset: -3px; }
 .mini.is-mine.is-open { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; height: 100%; background: var(--paper-2); outline: 0; color: var(--ink); box-shadow: inset 0 0 0 1px #dfe3e8; }
 .mini.is-mine.is-open.is-gold { background: var(--ink); color: var(--gold-3); }
-.mini.is-mine.is-open .face-main { padding: 16px 16px 14px 22px; }
+.mini.is-mine.is-open .face-main { padding: 52px 22px; }
+.mini.is-mine.is-open .face-top { top: 16px; left: 22px; right: 16px; }
 .mini.is-mine.is-open .pred { font-size: clamp(15px, 1.6vw, 20px); }
-@media (max-width: 760px) { .mini.is-mine.is-open .stub { width: 40px; } .mini.is-mine.is-open .face-main { padding: 12px 10px 12px 16px; } }
+@media (max-width: 760px) { .mini.is-mine.is-open .stub { width: 40px; } .mini.is-mine.is-open .face-main { padding: 44px 14px; } .mini.is-mine.is-open .face-top { top: 12px; left: 16px; right: 10px; } }
 
 /* ---------- steps ---------- */
 .dark-band .wrap { padding-block: 120px; display: grid; gap: 48px; }
@@ -201,6 +202,7 @@ h1, h2, h3 { margin: 0; font-weight: 500; text-wrap: balance; }
   -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 30px 60px rgba(217,180,90,.25)); user-select: none; }
 .horizon { position: absolute; left: 50%; bottom: -78%; width: 160%; aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%;
   background: radial-gradient(circle at 50% 0%, #1a1712, #050505 40%); box-shadow: 0 -2px 0 rgba(247,231,161,.5), 0 -30px 120px rgba(217,180,90,.35); }
+@media (max-width: 560px) { .face-main { padding: 48px 16px; } .face-top { top: 14px; left: 22px; right: 12px; } }
 @media (max-width: 860px) { .finale .wrap { grid-template-columns: 1fr; padding-block: 80px 64px; } }
 footer .wrap { padding-block: 40px 32px; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; position: relative; z-index: 2; }
 footer small { color: var(--muted); font-size: 13px; display: block; line-height: 1.8; }
